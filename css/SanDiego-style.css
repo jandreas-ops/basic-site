@@ -1,0 +1,151 @@
+/* 1. Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #f4f7f9;
+  --bg-card: #ffffff;
+  --text-dark: #1e293b;
+  --text-muted: #475569;
+  --accent-teal: #0d9488;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.14);
+  --radius: 16px;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.6;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* Top Navigation */
+.top-nav {
+  max-width: 1150px;
+  margin: 0 auto 1.25rem;
+}
+
+.back-link {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--accent-teal);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.back-link:hover {
+  transform: translateX(-4px);
+}
+
+/* 2. Three-Column Staggered Wireframe Layout */
+.bento-grid {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.grid-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* 3. Center Title Box */
+.destination-title {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.destination-title h1 {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* 4. Text Cards ("Stay" & "Eat") */
+.info-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  flex: 1; /* Stretches cards so all 3 columns align cleanly at the bottom */
+}
+
+.info-card h2 {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.info-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.info-card li {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #cbd5e1; /* Matches the horizontal lines in your sketch */
+}
+
+.info-card li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* 5. Photo Placeholders (The "X" Boxes in Your Sketch) */
+.photo-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  height: 210px;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.04);
+}
+
+/* 6. Responsive Tablet & Mobile Layout */
+@media (max-width: 900px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Puts the Title Banner first on mobile screens */
+  .grid-column:nth-child(2) {
+    order: -1;
+  }
+
+  .photo-card {
+    height: 240px;
+  }
+}
